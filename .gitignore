@@ -1,0 +1,9 @@
+data/creditcard.csv
+models/*.pkl
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+*.zip
+*.egg-info/
+.DS_Store

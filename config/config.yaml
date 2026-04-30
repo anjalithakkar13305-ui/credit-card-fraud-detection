@@ -1,0 +1,69 @@
+# ============================================================
+# Credit Card Fraud Detection - Configuration
+# ============================================================
+
+project:
+  name: "Credit Card Fraud Detection"
+  version: "1.0.0"
+  description: "Binary classification on the Kaggle credit card fraud dataset"
+
+# ---- Data ----
+data:
+  raw_path: "data/creditcard.csv"        # Real Kaggle dataset
+  test_size: 0.2
+  random_state: 42
+  target_column: "Class"                 # Kaggle uses 'Class', not 'is_fraud'
+
+# ---- Features ----
+# V1-V28 are PCA features from Kaggle — no categorical features in this dataset
+features:
+  pca: ["V1","V2","V3","V4","V5","V6","V7","V8","V9","V10",
+        "V11","V12","V13","V14","V15","V16","V17","V18","V19","V20",
+        "V21","V22","V23","V24","V25","V26","V27","V28"]
+  raw: ["Amount"]
+  engineered: ["Amount_log", "Hour", "is_night"]
+  categorical: []                        # None — Kaggle dataset has no categoricals
+
+# ---- Preprocessing ----
+preprocessing:
+  smote_sampling_strategy: 0.1          # Conservative — 0.17% fraud is extreme imbalance
+
+# ---- Model ----
+model:
+  save_path: "models/fraud_detector.pkl"
+  scaler_path: "models/scaler.pkl"
+  encoder_path: null                    # No encoder needed for this dataset
+
+# ---- Random Forest ----
+random_forest:
+  n_estimators: 200
+  max_depth: 15
+  min_samples_split: 5
+  min_samples_leaf: 2
+  class_weight: "balanced"
+  random_state: 42
+  n_jobs: -1
+
+# ---- Logistic Regression ----
+logistic_regression:
+  C: 1.0
+  max_iter: 1000
+  class_weight: "balanced"
+  random_state: 42
+
+# ---- Evaluation ----
+evaluation:
+  threshold: 0.5
+  primary_metric: "pr_auc"             # PR-AUC is most honest for severe imbalance
+
+# ---- API ----
+api:
+  host: "0.0.0.0"
+  port: 8000
+  title: "Fraud Detection API"
+  version: "1.0.0"
+
+# ---- Streamlit ----
+streamlit:
+  page_title: "Fraud Detection System"
+  api_url: "http://localhost:8000"
